@@ -1,0 +1,37 @@
+mod days;
+mod traits;
+
+use std::env;
+use std::fs::read_to_string;
+use std::process::ExitCode;
+
+use traits::Day;
+
+fn main() -> ExitCode {
+    let args: Vec<String> = env::args().collect();
+
+    if args.len() < 3 {
+        eprintln!("2 params required: day, file_path");
+        return ExitCode::FAILURE;
+    }
+
+    let answer = match args[1].as_str() {
+        "1a" => days::day1a::Day1a::answer,
+        _ => {
+            eprintln!("Day '{}' not implemented", args[1]);
+            return ExitCode::FAILURE;
+        }
+    };
+
+    let contents = match read_to_string(&args[2]) {
+        Ok(text) => text,
+        Err(error) => {
+            eprintln!("Unable to read '{}': {error}", args[2]);
+            return ExitCode::FAILURE;
+        }
+    };
+
+    println!("The answer is: {}", answer(&contents));
+
+    ExitCode::SUCCESS
+}
