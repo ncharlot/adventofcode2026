@@ -1,7 +1,7 @@
 use crate::traits::Day;
 use std::collections::HashMap;
 
-pub struct Day01a {}
+pub struct Day01a;
 
 impl Day for Day01a {
     fn answer(content: &str) -> u64 {
