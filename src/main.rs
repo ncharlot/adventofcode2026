@@ -16,7 +16,7 @@ fn main() -> ExitCode {
     }
 
     let answer = match args[1].as_str() {
-        "1a" => days::day1a::Day1a::answer,
+        "1a" => days::day01a::Day01a::answer,
         _ => {
             eprintln!("Day '{}' not implemented", args[1]);
             return ExitCode::FAILURE;
