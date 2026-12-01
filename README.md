@@ -12,14 +12,14 @@ __For i.e.: `input1a.txt`__
 make test
 ```
 
-## Run day
+## Answer day
 
 ```sh
-make run DAY=1a
+make answer DAY=1a
 ```
 
-## Run built release
+## Answer day (built release)
 
 ```sh
-make run-build DAY=1a
+make answer-build DAY=1a
 ```
