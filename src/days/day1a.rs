@@ -12,7 +12,7 @@ impl Day for Day1a {
         }
 
         let mut ranked_ids: Vec<_> = frequencies.into_iter().collect();
-        ranked_ids.sort_unstable_by(|a, b| b.1.cmp(&a.1));
+        ranked_ids.sort_unstable_by_key(|a| std::cmp::Reverse(a.1));
 
         ranked_ids
             .iter()

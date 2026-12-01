@@ -1,6 +1,9 @@
 format:
 	@cargo fmt
 
+lint:
+	@cargo clippy
+
 run:
 	@cargo run -- $(DAY) my-inputs/input$(DAY).txt
 
