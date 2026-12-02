@@ -14,13 +14,10 @@ impl Day for Day02b {
         loop {
             let current_waypoint_pos = PATTERN.chars().position(|c| c == current_waypoint).unwrap();
             for distance in (1..=PATTERN.len()).rev() {
-                let mut next_waypoint = current_waypoint;
-                if distance < PATTERN.len() {
-                    next_waypoint = PATTERN
-                        .chars()
-                        .nth((current_waypoint_pos + distance) % PATTERN.len())
-                        .unwrap();
-                }
+                let next_waypoint = PATTERN
+                    .chars()
+                    .nth((current_waypoint_pos + distance) % PATTERN.len())
+                    .unwrap();
 
                 if let Some(index) = waypoints.iter().position(|c| c == &next_waypoint) {
                     waypoints.swap_remove(index);
