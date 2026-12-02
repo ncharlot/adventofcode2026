@@ -1,3 +1,3 @@
 pub trait Day {
-    fn answer(content: &str) -> u64;
+    fn answer(content: &str) -> usize;
 }

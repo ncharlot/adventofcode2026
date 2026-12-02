@@ -4,7 +4,7 @@ use std::collections::HashMap;
 pub struct Day01b;
 
 impl Day for Day01b {
-    fn answer(content: &str) -> u64 {
+    fn answer(content: &str) -> usize {
         let mut frequencies = HashMap::new();
 
         for id in content.lines() {
@@ -17,7 +17,7 @@ impl Day for Day01b {
         ranked_ids
             .iter()
             .take(3)
-            .map(|(id, _)| id.parse::<u64>().unwrap())
+            .map(|(id, _)| id.parse::<usize>().unwrap())
             .product()
     }
 }
