@@ -1,28 +1,30 @@
 use crate::traits::Day;
 
-const PATTERN: &str = "roygbv";
-
 pub struct Day02a;
-
-fn get_distance(waypoint1: &char, waypoint2: &char) -> usize {
-    if waypoint1 == waypoint2 {
-        PATTERN.len()
-    } else {
-        let pos1 = PATTERN.chars().position(|c| c == *waypoint1).unwrap();
-        let pos2 = PATTERN.chars().position(|c| c == *waypoint2).unwrap();
-
-        (pos2 + PATTERN.len() - pos1) % PATTERN.len()
-    }
-}
 
 impl Day for Day02a {
     fn answer(contents: &str) -> usize {
         let mut result = 0;
 
-        let mut current_waypoint = 'r';
-        for waypoint in contents.chars() {
-            result += get_distance(&current_waypoint, &waypoint);
-            current_waypoint = waypoint;
+        let mut current_position = 0;
+        for color in contents.bytes() {
+            let next_position = match color {
+                b'r' => 0,
+                b'o' => 1,
+                b'y' => 2,
+                b'g' => 3,
+                b'b' => 4,
+                b'v' => 5,
+                _ => panic!("Unexisting color"),
+            };
+
+            result += if current_position < next_position {
+                next_position - current_position
+            } else {
+                6 + next_position - current_position
+            };
+
+            current_position = next_position;
         }
 
         result
