@@ -1,4 +1,5 @@
 mod days;
+mod tools;
 mod traits;
 
 use std::env;
@@ -20,6 +21,8 @@ fn main() -> ExitCode {
         "1b" => days::day01b::Day01b::answer,
         "2a" => days::day02a::Day02a::answer,
         "2b" => days::day02b::Day02b::answer,
+        "3a" => days::day03a::Day03a::answer,
+        "3b" => days::day03b::Day03b::answer,
         _ => {
             eprintln!("Day '{}' not implemented", args[1]);
             return ExitCode::FAILURE;

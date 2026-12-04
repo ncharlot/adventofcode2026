@@ -12,4 +12,4 @@ answer-build:
 	@time ./target/release/aoc $(DAY) my-inputs/input$(DAY).txt
 
 test:
-	@cargo test
+	@cargo test $(TEST)
