@@ -17,16 +17,18 @@ fn main() -> ExitCode {
     }
 
     let answer = match args[1].as_str() {
-        "1a" => days::day01a::Day01a::answer,
-        "1b" => days::day01b::Day01b::answer,
-        "2a" => days::day02a::Day02a::answer,
-        "2b" => days::day02b::Day02b::answer,
-        "3a" => days::day03a::Day03a::answer,
-        "3b" => days::day03b::Day03b::answer,
-        "4a" => days::day04a::Day04a::answer,
-        "4b" => days::day04b::Day04b::answer,
-        "5a" => days::day05a::Day05a::answer,
-        "5b" => days::day05b::Day05b::answer,
+        "1a" => days::day01a::Day01a::formatted_answer,
+        "1b" => days::day01b::Day01b::formatted_answer,
+        "2a" => days::day02a::Day02a::formatted_answer,
+        "2b" => days::day02b::Day02b::formatted_answer,
+        "3a" => days::day03a::Day03a::formatted_answer,
+        "3b" => days::day03b::Day03b::formatted_answer,
+        "4a" => days::day04a::Day04a::formatted_answer,
+        "4b" => days::day04b::Day04b::formatted_answer,
+        "5a" => days::day05a::Day05a::formatted_answer,
+        "5b" => days::day05b::Day05b::formatted_answer,
+        "6a" => days::day06a::Day06a::formatted_answer,
+        "6b" => days::day06b::Day06b::formatted_answer,
         _ => {
             eprintln!("Day '{}' not implemented", args[1]);
             return ExitCode::FAILURE;
