@@ -142,8 +142,8 @@ impl Day06b {
         let f = d2.powi(2) - d3.powi(2) - x2.powi(2) + x3.powi(2) - y2.powi(2) + y3.powi(2);
 
         Point {
-            x: ((c * e - f * b) / (a * e - b * d)) as usize,
-            y: ((a * f - c * d) / (a * e - b * d)) as usize,
+            x: ((c * e - f * b) / (a * e - b * d)) as isize,
+            y: ((a * f - c * d) / (a * e - b * d)) as isize,
         }
     }
 }

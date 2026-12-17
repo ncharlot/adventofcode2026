@@ -9,7 +9,11 @@ impl Day for Day03a {
         let mut candidates: Vec<Vec<Point>> = Vec::new();
 
         for (y, line) in content.lines().enumerate() {
+            let y = y as isize;
+
             for (x, _) in line.bytes().enumerate().filter(|(_, c)| c == &b'#') {
+                let x = x as isize;
+
                 let mut new_candidates: Vec<Vec<Point>> = Vec::new();
                 for candidate in candidates.iter_mut() {
                     match candidate.len() {

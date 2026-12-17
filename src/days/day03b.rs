@@ -12,7 +12,10 @@ impl Day for Day03b {
             .enumerate()
             .flat_map(|(y, line)| {
                 line.bytes().enumerate().filter_map(move |(x, c)| match c {
-                    b'#' => Some(Point { x, y }),
+                    b'#' => Some(Point {
+                        x: x as isize,
+                        y: y as isize,
+                    }),
                     _ => None,
                 })
             })
