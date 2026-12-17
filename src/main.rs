@@ -31,6 +31,7 @@ fn main() -> ExitCode {
         "6b" => days::day06b::Day06b::formatted_answer,
         "7a" => days::day07a::Day07a::formatted_answer,
         "7b" => days::day07b::Day07b::formatted_answer,
+        "8a" => days::day08a::Day08a::formatted_answer,
         _ => {
             eprintln!("Day '{}' not implemented", args[1]);
             return ExitCode::FAILURE;
